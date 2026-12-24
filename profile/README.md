@@ -1,8 +1,14 @@
+<p align="center">
+  <a href="https://airque.org">
+    <img src="https://raw.githubusercontent.com/airque-org/.github/main/assets/airque-hero.jpg" alt="AirQue — Know your aviation data before you rely on it." width="100%">
+  </a>
+</p>
+
 # AirQue
 
 **Open European aviation data you can actually trust: measured quality, stated limits.**
 
-AirQue is an independent open aviation data project. We publish structured quality measurements, explicit limitations, and reproducible tooling so engineers and analysts know how far open flight data can be relied on — and where it cannot.
+AirQue is an independent aviation data project by Jiahong Que. It publishes structured quality measurements, explicit limitations, and reproducible tooling so engineers and analysts know how far open flight data can be relied on — and where it cannot.
 
 ---
 
@@ -11,6 +17,16 @@ AirQue is an independent open aviation data project. We publish structured quali
 ### [`airque-benchmark`](https://github.com/airque-org/airque-benchmark) — `v0.1.0`
 
 Daily data-quality benchmark for open `adsb.lol` ADS-B observations across **20 European airports** over **30 UTC days** (`2026-11-11` to `2026-12-10`, **600 airport-day rows**).
+
+<p align="center">
+  <a href="https://airque.org">
+    <img src="https://raw.githubusercontent.com/airque-org/.github/main/assets/airque-findings-v01.png" alt="What 30 days show: AirQue Benchmark v0.1.0 findings across 20 European airports" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <sub>Sample findings from <code>airque-benchmark v0.1.0</code> (20 European airports, 2026-11-11 to 2026-12-10 UTC, derived from <code>adsb.lol</code>). Explore interactively at <a href="https://airque.org">airque.org</a>.</sub>
+</p>
 
 | Aspect | Summary |
 | --- | --- |
