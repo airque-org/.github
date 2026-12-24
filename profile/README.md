@@ -2,12 +2,61 @@
 
 **Open European aviation data you can actually trust: measured quality, stated limits.**
 
-AirQue is an open aviation data project. It shows how far open flight data can be relied on, and where it cannot.
+AirQue is an independent open aviation data project. We publish structured quality measurements, explicit limitations, and reproducible tooling so engineers and analysts know how far open flight data can be relied on — and where it cannot.
 
-## airque-benchmark
+---
 
-[airque-benchmark](https://github.com/airque-org/airque-benchmark) grades adsb.lol data at 20 European airports for each UTC day from 2026-11-11 to 2026-12-10, separately for airborne traffic, approach and holding, and ground surface. It holds daily totals per airport, with no aircraft, flights or tracks. The grades describe the data, not the airports. Please read the [known limits](https://github.com/airque-org/airque-benchmark/blob/main/docs/LIMITATIONS.md) first.
+## Featured Release
 
-**License:** the data is available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). It is derived from adsb.lol data, © adsb.lol contributors. Airport positions come from OurAirports, public domain. Code is under MIT, text and figures are under CC BY 4.0.
+### [`airque-benchmark`](https://github.com/airque-org/airque-benchmark) — `v0.1.0`
 
-**Contact:** [airque.org](https://airque.org) · [contact@airque.org](mailto:contact@airque.org) · [Issues](https://github.com/airque-org/airque-benchmark/issues)
+Daily data-quality benchmark for open `adsb.lol` ADS-B observations across **20 European airports** over **30 UTC days** (`2026-11-11` to `2026-12-10`, **600 airport-day rows**).
+
+| Aspect | Summary |
+| --- | --- |
+| **Coverage** | 20 European airports × 30 UTC days (fixed snapshot) |
+| **Evaluated uses** | Airborne traffic · Approach & holding · Ground surface |
+| **Not evaluated** | Landing, taxiing, and stand/gate occupancy (stated explicitly) |
+| **Formats** | CSV & Parquet with `SHA256SUMS` and `release_manifest.json` |
+| **Granularity** | Daily airport-level aggregates — no aircraft, flights, or tracks |
+| **Reproducibility** | Python & DuckDB quickstart + Frankfurt (`EDDF`) 9-day case study |
+| **Release** | [`v0.1.0` (2026-12-24)](https://github.com/airque-org/airque-benchmark/releases/tag/v0.1.0) |
+
+### Documentation & Entry Points
+
+- **Data & checksums**: [`data/v0.1.0/`](https://github.com/airque-org/airque-benchmark/tree/main/data/v0.1.0)
+- **Data dictionary**: [`docs/DATA_DICTIONARY.md`](https://github.com/airque-org/airque-benchmark/blob/main/docs/DATA_DICTIONARY.md)
+- **Methodology**: [`docs/METHODOLOGY.md`](https://github.com/airque-org/airque-benchmark/blob/main/docs/METHODOLOGY.md)
+- **Quality report**: [`docs/QUALITY_REPORT.md`](https://github.com/airque-org/airque-benchmark/blob/main/docs/QUALITY_REPORT.md)
+- **Known limitations**: [`docs/LIMITATIONS.md`](https://github.com/airque-org/airque-benchmark/blob/main/docs/LIMITATIONS.md)
+- **Quickstart**: [`examples/quickstart/`](https://github.com/airque-org/airque-benchmark/tree/main/examples/quickstart)
+- **Case study (EDDF)**: [`examples/eddf_ground_case/`](https://github.com/airque-org/airque-benchmark/tree/main/examples/eddf_ground_case)
+
+---
+
+## Core Principles
+
+1. **Measure the data, not the airport.** Quality grades describe `adsb.lol` observations at a given airport and UTC day — they do not reflect airport performance or other ADS-B providers.
+2. **State limits explicitly.** A single open feed can detect anomalies, not independently confirm their root cause. Read [`LIMITATIONS.md`](https://github.com/airque-org/airque-benchmark/blob/main/docs/LIMITATIONS.md) before relying on any grade.
+3. **Versioned and immutable.** Published data snapshots, thresholds, and definitions are never silently overwritten; every change gets a new version.
+4. **Privacy by aggregation.** Only daily airport-level statistics are published. No aircraft identifiers, callsigns, individual flights, or trajectories are included.
+
+---
+
+## Licensing & Attribution
+
+| Component | License |
+| --- | --- |
+| **Dataset** | [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| **Code & scripts** | [MIT License](https://github.com/airque-org/airque-benchmark/blob/main/LICENSE-CODE) |
+| **Documentation & figures** | [CC BY 4.0](https://github.com/airque-org/airque-benchmark/blob/main/LICENSE-DOCS) |
+
+Derived from [`adsb.lol`](https://adsb.lol) data (© adsb.lol contributors, ODbL 1.0). Airport reference coordinates from [OurAirports](https://ourairports.com) (public domain). See [`ATTRIBUTION.md`](https://github.com/airque-org/airque-benchmark/blob/main/ATTRIBUTION.md) and [`CITATION.cff`](https://github.com/airque-org/airque-benchmark/blob/main/CITATION.cff) for full attribution and citation details.
+
+---
+
+## Contact
+
+- **Website**: [airque.org](https://airque.org)
+- **Email**: [contact@airque.org](mailto:contact@airque.org)
+- **Issues & feedback**: [airque-benchmark Issues](https://github.com/airque-org/airque-benchmark/issues)
