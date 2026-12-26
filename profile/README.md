@@ -75,4 +75,5 @@ Derived from [`adsb.lol`](https://adsb.lol) data (© adsb.lol contributors, ODbL
 
 - **Website**: [airque.org](https://airque.org)
 - **Email**: [jiahong.que@airque.org](mailto:jiahong.que@airque.org)
-- **Issues & feedback**: [airque-benchmark Issues](https://github.com/airque-org/airque-benchmark/issues)
+- **Discussions (all projects)**: [AirQue Discussions](https://github.com/orgs/airque-org/discussions)
+- **Data & method issues**: [airque-benchmark Issues](https://github.com/airque-org/airque-benchmark/issues)
