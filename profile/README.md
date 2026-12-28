@@ -10,6 +10,11 @@
 
 AirQue is an independent aviation data project by Jiahong Que. It publishes structured quality measurements, explicit limitations, and reproducible tooling so engineers and analysts know how far open flight data can be relied on — and where it cannot.
 
+| Project | What it is |
+| --- | --- |
+| [`airque-benchmark`](https://github.com/airque-org/airque-benchmark) | How good is open ADS-B data at 20 European airports? A fixed, versioned dataset |
+| [`airque-stream`](https://github.com/airque-org/airque-stream) | Live aircraft around an airport in one call: clean, privacy-filtered tracks |
+
 ---
 
 ## Featured Release
@@ -50,16 +55,36 @@ Daily data-quality benchmark for open `adsb.lol` ADS-B observations across **20 
 
 ---
 
+## Tool: [`airque-stream`](https://github.com/airque-org/airque-stream)
+
+Live aircraft around an airport in one call: clean, privacy-filtered tracks from open ADS-B data, in a single Python process or with Kafka and Flink.
+
+```python
+# pip install "airque-stream[notebook] @ git+https://github.com/airque-org/airque-stream"
+import airque_stream as aq
+
+aq.watch("EDDF")                  # a map in a notebook
+planes = aq.snapshot("EDDF")      # or the values, in a variable
+```
+
+Also `show` (a readable table), `save` (CSV or JSON lines), `forward` (to your application) and `stream` (your own loop). See its [README](https://github.com/airque-org/airque-stream#live-data-in-one-call).
+
+- Code under MIT. Live data comes from [`adsb.lol`](https://adsb.lol) by default (ODbL 1.0); commercial use of their API needs [their sponsorship](https://www.adsb.lol/sponsor).
+- Airline aircraft only, without callsigns or registrations. This lowers the privacy risk; it does not make the data anonymous.
+- An early release by one person, with no evidence of stable long-term operation.
+
+---
+
 ## Core Principles
 
 1. **Measure the data, not the airport.** Quality grades describe `adsb.lol` observations at a given airport and UTC day — they do not reflect airport performance or other ADS-B providers.
 2. **State limits explicitly.** A single open feed can detect anomalies, not independently confirm their root cause. Read [`LIMITATIONS.md`](https://github.com/airque-org/airque-benchmark/blob/main/docs/LIMITATIONS.md) before relying on any grade.
 3. **Versioned and immutable.** Published data snapshots, thresholds, and definitions are never silently overwritten; every change gets a new version.
-4. **Privacy by aggregation.** Only daily airport-level statistics are published. No aircraft identifiers, callsigns, individual flights, or trajectories are included.
+4. **Privacy first.** The benchmark publishes only daily airport-level statistics: no aircraft identifiers, callsigns, individual flights, or trajectories. `airque-stream` works with tracks on your own machine, with pseudonyms and without callsigns or registrations.
 
 ---
 
-## Licensing & Attribution
+## Benchmark Licensing & Attribution
 
 | Component | License |
 | --- | --- |
@@ -77,3 +102,4 @@ Derived from [`adsb.lol`](https://adsb.lol) data (© adsb.lol contributors, ODbL
 - **Email**: [jiahong.que@airque.org](mailto:jiahong.que@airque.org)
 - **Discussions (all projects)**: [AirQue Discussions](https://github.com/orgs/airque-org/discussions)
 - **Data & method issues**: [airque-benchmark Issues](https://github.com/airque-org/airque-benchmark/issues)
+- **Tool issues**: [airque-stream Issues](https://github.com/airque-org/airque-stream/issues)
